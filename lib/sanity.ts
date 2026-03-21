@@ -15,5 +15,10 @@ export async function sanityFetch<T>(
   params: Record<string, unknown> = {}
 ): Promise<T | null> {
   if (!client) return null
-  return client.fetch<T>(query, params, { cache: 'no-store' })
+  try {
+    return await client.fetch<T>(query, params, { cache: 'no-store' })
+  } catch (error) {
+    console.warn(`Sanity fetch failed for query: ${query.substring(0, 30)}...`, error)
+    return null
+  }
 }

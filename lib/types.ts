@@ -73,7 +73,8 @@ export interface ProjectData {
   cover_image: ProjectCoverImage
   tags: string[]
   description: string
-  case_study_url: string
+  case_study_url?: string
+  html_file_url?: string
   featured: boolean
   grid_size: string
   order: number

@@ -37,7 +37,9 @@ export const projectsQuery = `*[_type == "project"] | order(order asc){
     "asset_url": image.asset->url,
     alt_text, use_svg_background, bg_gradient
   },
-  tags, description, case_study_url, featured, grid_size, order
+  tags, description, case_study_url, 
+  "html_file_url": htmlFile.asset->url,
+  featured, grid_size, order
 }`
 
 export const testimonialQuery = `*[_type == "testimonial"][0]{

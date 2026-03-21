@@ -142,7 +142,7 @@ export default function Work({ data }: WorkProps) {
               <div className="wc-overlay"></div>
               <div className="wc-content">
                 <div className="wc-tags-row">
-                  {project.tags.map((tag, ti) => (
+                  {(project.tags ?? []).map((tag, ti) => (
                     <span className="wc-tag" key={ti}>{tag}</span>
                   ))}
                 </div>
@@ -161,14 +161,30 @@ export default function Work({ data }: WorkProps) {
                     : project.project_name
                   }
                 </div>
-                <a href={project.case_study_url} className="wc-link">
-                  View case study{' '}
-                  {i === 0 ? (
-                    <svg width="10" height="10" viewBox="0 0 10 10">
-                      <path d="M2 8 L8 2 M8 2 H4 M8 2 V6" stroke="#C05A38" strokeWidth="1.2" fill="none"/>
-                    </svg>
-                  ) : '→'}
-                </a>
+                {project.html_file_url || project.case_study_url ? (
+                  <a 
+                    href={project.html_file_url ? `/preview?file=${encodeURIComponent(project.html_file_url)}` : project.case_study_url} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="wc-link"
+                  >
+                    View case study{' '}
+                    {i === 0 ? (
+                      <svg width="10" height="10" viewBox="0 0 10 10">
+                        <path d="M2 8 L8 2 M8 2 H4 M8 2 V6" stroke="#C05A38" strokeWidth="1.2" fill="none"/>
+                      </svg>
+                    ) : '→'}
+                  </a>
+                ) : (
+                  <span className="wc-link">
+                    View case study{' '}
+                    {i === 0 ? (
+                      <svg width="10" height="10" viewBox="0 0 10 10">
+                        <path d="M2 8 L8 2 M8 2 H4 M8 2 V6" stroke="#C05A38" strokeWidth="1.2" fill="none"/>
+                      </svg>
+                    ) : '→'}
+                  </span>
+                )}
               </div>
             </div>
           )
