@@ -5,12 +5,19 @@ import { schemaTypes } from './sanity/schema'
 export default defineConfig({
   name: 'default',
   title: 'Mountain Goat Studios',
-  projectId: 'w9wckhro',
+  projectId: 'bgh8a722',
   dataset: 'production',
   plugins: [
     deskTool({
-      structure: (S) =>
-        S.list()
+      structure: async (S, context) => {
+        const client = context.getClient({ apiVersion: '2023-01-01' })
+        const counts = await client.fetch(`{
+          "projects": count(*[_type == "project"]),
+          "services": count(*[_type == "service"]),
+          "testimonials": count(*[_type == "testimonial"])
+        }`)
+
+        return S.list()
           .title('Content')
           .items([
             S.listItem()
@@ -41,19 +48,20 @@ export default defineConfig({
                   .documentId('about')
               ),
             S.divider(),
-            S.documentTypeListItem('service').title('Services'),
+            S.documentTypeListItem('service').title(`Services (${counts.services})`),
             S.documentTypeListItem('processStep').title('Process Steps'),
-            S.documentTypeListItem('project').title('Projects'),
+            S.documentTypeListItem('project').title(`Projects (${counts.projects})`),
             S.divider(),
             S.listItem()
-              .title('Testimonial')
+              .title(`Testimonial (${counts.testimonials})`)
               .id('testimonial')
               .child(
                 S.document()
                   .schemaType('testimonial')
                   .documentId('testimonial')
               ),
-          ]),
+          ])
+      },
     }),
   ],
   schema: { types: schemaTypes },

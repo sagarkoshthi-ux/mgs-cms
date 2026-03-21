@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "sanity": "sanity dev --port 3333"
+    "sanity": "sanity dev --port 3333",
+    "seed": "sanity exec sanity/seed.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/client": "^6.22.0",
